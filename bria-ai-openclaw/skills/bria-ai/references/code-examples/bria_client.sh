@@ -127,7 +127,7 @@ bria_call() {
       [ -n "$url" ] && { echo "$url"; return 0; }
       i=$((i + 1))
     done
-    echo "ERROR: Polling timed out after 90 seconds" >&2
+    echo "ERROR: Polling timed out after 90 seconds. The job is still running: poll $status_url (same api_token header) instead of resubmitting." >&2
     return 1
   fi
 
