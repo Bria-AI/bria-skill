@@ -158,7 +158,7 @@ RESULT=$(bria_call /v2/image/edit "https://example.com/man.jpg" --key images \
   '"instruction": "dress the man in image 1 in the santa outfit from image 2"')
 
 # Upscale with Bria Upscale Exact, the authentic upscaler. `upscale_factor` 1 to 4 per side, decimals allowed
-# (default 2). Input at least 256 px a side and up to 16.8 MP; output up to 70 MP. Transparency is kept by default.
+# (default 2). Input at least 256 px a side and up to 16.8 MP; output up to 72 MP. Transparency is kept by default.
 RESULT=$(bria_call /v2/image/upscale/exact "https://example.com/img.jpg" '"model": "FIBO2", "upscale_factor": 4')
 
 # Lifestyle shot

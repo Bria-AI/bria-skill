@@ -156,7 +156,7 @@ Interpret the output:
 | Remove background (transparent PNG) | RMBG-2.0 | Extract subjects for overlays, logos, cutouts |
 | Replace/blur/erase background | Background ops | Change, blur, or remove backgrounds |
 | Expand/outpaint images | Outpainting | Extend boundaries, change aspect ratios |
-| Upscale image resolution | Bria Upscale Exact (FIBO2), the authentic upscaler | 1x to 4x per side, decimals allowed, up to 70 MP out |
+| Upscale image resolution | Bria Upscale Exact (FIBO2), the authentic upscaler | 1x to 4x per side, decimals allowed, up to 72 MP out |
 | Enhance image quality | Enhancement | Improve lighting, colors, details |
 | Restyle images | Restyle | Oil painting, anime, cartoon, 3D render |
 | Change lighting | Relight | Golden hour, spotlight, dramatic lighting |
@@ -198,7 +198,7 @@ RESULT=$(bria_call /v2/image/edit "https://example.com/man.jpg" --key images \
   '"instruction": "dress the man in image 1 in the santa outfit from image 2"')
 
 # Upscale with Bria Upscale Exact, the authentic upscaler. `upscale_factor` 1 to 4 per side, decimals allowed
-# (default 2). Input at least 256 px a side and up to 16.8 MP; output up to 70 MP. Transparency is kept by default.
+# (default 2). Input at least 256 px a side and up to 16.8 MP; output up to 72 MP. Transparency is kept by default.
 RESULT=$(bria_call /v2/image/upscale/exact "https://example.com/img.jpg" '"model": "FIBO2", "upscale_factor": 4')
 
 # Lifestyle shot
