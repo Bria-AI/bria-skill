@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.2](https://github.com/Bria-AI/bria-skill/compare/v1.8.1...v1.8.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **skills:** Upscale Exact's output limit is the API's 70 MP ([#102](https://github.com/Bria-AI/bria-skill/issues/102)) ([3f703a9](https://github.com/Bria-AI/bria-skill/commit/3f703a9b9b6e6cd796a63480ed66ed04ab94fec9))
+
 ## [1.8.1](https://github.com/Bria-AI/bria-skill/compare/v1.8.0...v1.8.1) (2026-11-30)
 
 
