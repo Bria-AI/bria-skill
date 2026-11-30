@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.1](https://github.com/Bria-AI/bria-skill/compare/v1.8.0...v1.8.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **skills:** Upscale Exact output up to 72 MP ([#100](https://github.com/Bria-AI/bria-skill/issues/100)) ([9808ce9](https://github.com/Bria-AI/bria-skill/commit/9808ce9ba176967238395f2e5a99b6525b7456c1))
+
 ## [1.8.0](https://github.com/Bria-AI/bria-skill/compare/v1.7.0...v1.8.0) (2026-11-30)
 
 
