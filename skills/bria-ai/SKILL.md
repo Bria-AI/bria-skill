@@ -158,7 +158,7 @@ Interpret the output:
 | Turn a finished ad back into layers | Ad Delayer |  make a shipped creative editable, resize or localise an ad |
 | Replace/blur/erase background | Background ops | Change, blur, or remove backgrounds |
 | Expand/outpaint images | Outpainting | Extend boundaries, change aspect ratios |
-| Upscale image resolution | Super Resolution | Increase resolution 2x or 4x |
+| Upscale image resolution | Bria Upscale Exact (FIBO2), the authentic upscaler | 1x to 4x per side, decimals allowed, up to 70 MP out |
 | Enhance image quality | Enhancement | Improve lighting, colors, details |
 | Restyle images | Restyle | Oil painting, anime, cartoon, 3D render |
 | Change lighting | Relight | Golden hour, spotlight, dramatic lighting |
@@ -206,8 +206,9 @@ RESULT=$(bria_call /v2/image/edit "https://example.com/man.jpg" --key images \
   --image "https://example.com/santa.png" \
   '"instruction": "dress the man in image 1 in the santa outfit from image 2"')
 
-# Upscale (`desired_increase` is 2 or 4 — no other value. Transparency is preserved by default)
-RESULT=$(bria_call /v2/image/edit/increase_resolution "https://example.com/img.jpg" '"desired_increase": 4')
+# Upscale with Bria Upscale Exact, the authentic upscaler. `upscale_factor` 1 to 4 per side, decimals allowed
+# (default 2). Input at least 256 px a side and up to 16.8 MP; output up to 70 MP. Transparency is kept by default.
+RESULT=$(bria_call /v2/image/upscale/exact "https://example.com/img.jpg" '"model": "FIBO2", "upscale_factor": 4')
 
 # Product cutout → transparent PNG (use --key file for a local image)
 CUTOUT=$(bria_call /v1/product/cutout "/path/to/raw.jpg" --key file)

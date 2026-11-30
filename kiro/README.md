@@ -52,7 +52,7 @@ Ask Kiro to generate images, remove backgrounds, edit photos, and more. The powe
 | **Control season** | Independent — change season/weather only | Spring blossoms, winter snow |
 | **Expand images** | Directional — extend boundaries with context | Outpaint to 16:9 from a square |
 | **Product photography** | Scene control — place products in any setting | "Modern kitchen countertop, morning light" |
-| **Upscale resolution** | 2x or 4x — preserves details | Super resolution enhancement |
+| **Upscale resolution** | 1x to 4x per side with Bria Upscale Exact, the authentic upscaler | Print, large displays, sharper product photos |
 | **Pipeline chaining** | Multi-step — compose operations in sequence | Generate -> remove BG -> lifestyle shot |
 
 ## Example Use Cases

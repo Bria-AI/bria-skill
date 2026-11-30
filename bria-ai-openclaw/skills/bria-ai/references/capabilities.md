@@ -24,7 +24,7 @@
 | Remove background (transparent PNG) | RMBG-2.0 | `/v2/image/edit/remove_background` |
 | Replace/blur/erase background | Background ops | `/v2/image/edit/replace_background` |
 | Expand/outpaint images | Outpainting | `/v2/image/edit/expand` |
-| Upscale image resolution | Super Resolution | `/v2/image/edit/increase_resolution` |
+| Upscale image resolution | Bria Upscale Exact (FIBO2) | `/v2/image/upscale/exact` |
 | Enhance image quality | Enhancement | `/v2/image/edit/enhance` |
 | Restyle images | Restyle | `/v2/image/edit/restyle` |
 | Change lighting | Relight | `/v2/image/edit/relight` |

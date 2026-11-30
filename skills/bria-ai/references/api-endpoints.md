@@ -357,9 +357,58 @@ Enhance image quality (lighting, colors, details).
 }
 ```
 
+### POST /v2/image/upscale/exact
+
+Bria Upscale Exact (FIBO2), the authentic upscaler. Makes each side 1 to 4 times larger. Use it whenever
+the user asks to upscale an image or increase its resolution.
+
+**Request:**
+```json
+{
+  "image": "https://source-image-url",
+  "model": "FIBO2",
+  "upscale_factor": 4
+}
+```
+
+**Parameters:**
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `image` | string | required | Source image URL or base64 string |
+| `model` | string | "FIBO2" | The upscaler. `"FIBO2"` is the only value |
+| `upscale_factor` | float | 2 | How many times larger each side gets, from 1 to 4. Decimals are allowed, e.g. `2.5` |
+| `preserve_alpha` | bool | true | Keep the input's transparency in the output |
+| `seed` | int | random | For reproducibility; returned in the result |
+| `sync` | bool | false | `true` waits for the image. Leave it off and poll `status_url` for large outputs |
+
+**Limits:** the input must be at least 256 px on each side and at most 16.8 MP, and the output
+(input pixels x `upscale_factor`²) at most 70 MP. Outside them the API answers **400 "Resolution not
+supported"**, with the limit that was hit in `details`. Lower `upscale_factor` for a large input,
+e.g. a 4000x3000 photo goes up to about 2.4x.
+
+**Response:**
+```json
+{
+  "request_id": "uuid",
+  "status_url": "https://..."
+}
+```
+
+**Completed Result:**
+```json
+{
+  "status": "COMPLETED",
+  "result": {
+    "image_url": "https://...png",
+    "seed": 123
+  }
+}
+```
+
 ### POST /v2/image/edit/increase_resolution
 
-Upscale image resolution.
+Older upscaler, 2x or 4x only. For upscaling, use `/v2/image/upscale/exact` above.
 
 **Request:**
 ```json
