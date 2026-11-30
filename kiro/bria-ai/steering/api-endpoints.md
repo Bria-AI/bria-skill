@@ -334,7 +334,7 @@ the user asks to upscale an image or increase its resolution.
 | `sync` | bool | false | `true` waits for the image. Leave it off and poll `status_url` for large outputs |
 
 **Limits:** the input must be at least 256 px on each side and at most 16.8 MP, and the output
-(input pixels x `upscale_factor`²) at most 72 MP. Outside them the API answers **400 "Resolution not
+(input pixels x `upscale_factor`²) at most 70 MP. Outside them the API answers **400 "Resolution not
 supported"**, with the limit that was hit in `details`. Lower `upscale_factor` for a large input,
 e.g. a 4000x3000 photo goes up to about 2.4x.
 
