@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/Bria-AI/bria-skill/compare/v1.7.0...v1.8.0) (2026-11-30)
+
+
+### Features
+
+* **skills:** upscale with Bria Upscale Exact on /v2/image/upscale/exact ([#98](https://github.com/Bria-AI/bria-skill/issues/98)) ([1f285b0](https://github.com/Bria-AI/bria-skill/commit/1f285b0a882337899f34ab0a3f6879c0d376e1e5))
+
 ## [1.7.0](https://github.com/Bria-AI/bria-skill/compare/v1.6.2...v1.7.0) (2026-10-21)
 
 
