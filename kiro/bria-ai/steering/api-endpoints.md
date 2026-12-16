@@ -310,8 +310,8 @@ Enhance image quality (lighting, colors, details).
 
 ### POST /v2/image/upscale/exact
 
-Bria Upscale Exact (FIBO2), the authentic upscaler. Makes each side 1 to 4 times larger. Use it whenever
-the user asks to upscale an image or increase its resolution.
+Bria Upscale Exact (FIBO2), the authentic upscaler. Makes each side 1 to 8 times larger, or exactly the width
+and height asked for. Use it whenever the user asks to upscale an image or increase its resolution.
 
 **Request:**
 ```json
@@ -322,21 +322,35 @@ the user asks to upscale an image or increase its resolution.
 }
 ```
 
+**Request with an exact size** (`output_width` and `output_height` together, without `upscale_factor`):
+```json
+{
+  "image": "https://source-image-url",
+  "model": "FIBO2",
+  "output_width": 6000,
+  "output_height": 4000
+}
+```
+
 **Parameters:**
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `image` | string | required | Source image URL or base64 string |
 | `model` | string | "FIBO2" | The upscaler. `"FIBO2"` is the only value |
-| `upscale_factor` | float | 2 | How many times larger each side gets, from 1 to 4. Decimals are allowed, e.g. `2.5` |
+| `upscale_factor` | float | 2 | How many times larger each side gets, from 1 to 8. Decimals are allowed, e.g. `2.5`. Past 4x a second round of the model redraws the result, so it takes longer |
+| `output_width`, `output_height` | int | - | An exact result size, sent together instead of `upscale_factor` (with it, the API answers 422). Use them when the user names a target size: a factor rounds each side, so 4.81 on 1248x832 gives 6003x4002 |
 | `preserve_alpha` | bool | true | Keep the input's transparency in the output |
 | `seed` | int | random | For reproducibility; returned in the result |
-| `sync` | bool | false | `true` waits for the image. Leave it off and poll `status_url` for large outputs |
+
+The endpoint is async only (`"sync": true` is refused): poll `status_url`.
 
 **Limits:** the input must be at least 256 px on each side and at most 16.8 MP, and the output
-(input pixels x `upscale_factor`²) at most 70 MP. Outside them the API answers **400 "Resolution not
-supported"**, with the limit that was hit in `details`. Lower `upscale_factor` for a large input,
-e.g. a 4000x3000 photo goes up to about 2.4x.
+(`upscale_factor` times each side, or `output_width` x `output_height`) at most 70 MP. An exact size must
+also be at least the image's own, at most 8x it (about 4K for an image under 512x512), and within 2% of its
+width:height. Outside them the API answers **400 "Resolution not supported"**, with the limit that was hit
+in `details`; for a size that is too large, `details` names the largest one the image takes. Lower
+`upscale_factor` for a large input, e.g. a 4000x3000 photo goes up to about 2.4x.
 
 **Response:**
 ```json

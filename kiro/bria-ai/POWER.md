@@ -32,7 +32,7 @@ This power handles the full spectrum of AI image operations. If the user mention
 - **Landing page visuals** — Generate hero images, abstract tech backgrounds, team photos, and section illustrations — all matching your brand aesthetic
 - **Social media content** — Instagram posts (1:1), Stories/Reels (9:16), LinkedIn banners (16:9), ad creatives — batch-generate variants for A/B testing
 - **Marketing campaign assets** — Seasonal transformations (summer→winter), restyle product shots for different markets, create localized visuals at scale
-- **Photo restoration pipeline** — Restore old damaged photos, colorize black & white images, upscale low-res photos to 4x, enhance quality automatically
+- **Photo restoration pipeline** — Restore old damaged photos, colorize black & white images, upscale low-res photos up to 8x, enhance quality automatically
 - **Brand asset toolkit** — Remove backgrounds from logos, blend artwork onto products (t-shirts, mugs), create consistent product photography across your entire catalog
 - **AI-powered design workflows** — Chain operations: generate→edit→remove background→place in scene→upscale — all automated through API pipelines
 
@@ -156,7 +156,7 @@ Interpret the output:
 | Remove background (transparent PNG) | RMBG-2.0 | Extract subjects for overlays, logos, cutouts |
 | Replace/blur/erase background | Background ops | Change, blur, or remove backgrounds |
 | Expand/outpaint images | Outpainting | Extend boundaries, change aspect ratios |
-| Upscale image resolution | Bria Upscale Exact (FIBO2), the authentic upscaler | 1x to 4x per side, decimals allowed, up to 70 MP out |
+| Upscale image resolution | Bria Upscale Exact (FIBO2), the authentic upscaler | 1x to 8x per side, decimals allowed, or an exact width and height; up to 70 MP out |
 | Enhance image quality | Enhancement | Improve lighting, colors, details |
 | Restyle images | Restyle | Oil painting, anime, cartoon, 3D render |
 | Change lighting | Relight | Golden hour, spotlight, dramatic lighting |
@@ -197,9 +197,14 @@ RESULT=$(bria_call /v2/image/edit "https://example.com/man.jpg" --key images \
   --image "https://example.com/santa.png" \
   '"instruction": "dress the man in image 1 in the santa outfit from image 2"')
 
-# Upscale with Bria Upscale Exact, the authentic upscaler. `upscale_factor` 1 to 4 per side, decimals allowed
-# (default 2). Input at least 256 px a side and up to 16.8 MP; output up to 70 MP. Transparency is kept by default.
+# Upscale with Bria Upscale Exact, the authentic upscaler. `upscale_factor` 1 to 8 per side, decimals allowed
+# (default 2); past 4x a second round of the model redraws the result, so it takes longer. Input at least 256 px a
+# side and up to 16.8 MP; output up to 70 MP. Transparency is kept by default.
 RESULT=$(bria_call /v2/image/upscale/exact "https://example.com/img.jpg" '"model": "FIBO2", "upscale_factor": 4')
+
+# An exact size instead of a factor: output_width and output_height together, without upscale_factor, e.g. 6000x4000
+# from a 1248x832 photo. Use it when the user names a target size: a factor rounds each side (4.81 gives 6003x4002).
+RESULT=$(bria_call /v2/image/upscale/exact "https://example.com/img.jpg" '"model": "FIBO2", "output_width": 6000, "output_height": 4000')
 
 # Lifestyle shot
 RESULT=$(bria_call /v1/product/lifestyle_shot_by_text "/path/to/product.png" '"scene_description": "modern kitchen countertop"')
@@ -300,7 +305,7 @@ See `steering/api-endpoints.md` for complete endpoint documentation.
 |----------|---------|
 | `POST /v2/image/edit/expand` | Outpaint to new aspect ratio |
 | `POST /v2/image/edit/enhance` | Enhance quality and details |
-| `POST /v2/image/upscale/exact` | Upscale 1x to 4x with Bria Upscale Exact (FIBO2), the authentic upscaler |
+| `POST /v2/image/upscale/exact` | Upscale 1x to 8x, or to an exact width and height, with Bria Upscale Exact (FIBO2), the authentic upscaler |
 | `POST /v2/image/edit/increase_resolution` | Older upscaler, 2x or 4x only |
 | `POST /v2/image/edit/blend` | Blend/merge images or textures |
 | `POST /v2/image/edit/reseason` | Change season/weather |
