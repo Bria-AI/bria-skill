@@ -124,7 +124,7 @@ Place product in a lifestyle scene?
   → /v1/product/lifestyle_shot_by_text
 
 Upscale / increase resolution?
-  → /v2/image/upscale/exact  ("model": "FIBO2", "upscale_factor": 1 to 4, Bria Upscale Exact)
+  → /v2/image/upscale/exact  ("model": "FIBO2", "upscale_factor": 1 to 8, or "output_width" + "output_height", Bria Upscale Exact)
 
 Anything else (restyle, relight, reseason, restore, colorize, sketch, blend, outpaint)?
   → See references/capabilities.md for the full endpoint list
@@ -157,9 +157,14 @@ RESULT=$(bria_call /v2/image/edit "https://example.com/man.jpg" --key images \
   --image "https://example.com/santa.png" \
   '"instruction": "dress the man in image 1 in the santa outfit from image 2"')
 
-# Upscale with Bria Upscale Exact, the authentic upscaler. `upscale_factor` 1 to 4 per side, decimals allowed
-# (default 2). Input at least 256 px a side and up to 16.8 MP; output up to 70 MP. Transparency is kept by default.
+# Upscale with Bria Upscale Exact, the authentic upscaler. `upscale_factor` 1 to 8 per side, decimals allowed
+# (default 2); past 4x a second round of the model redraws the result, so it takes longer. Input at least 256 px a
+# side and up to 16.8 MP; output up to 70 MP. Transparency is kept by default.
 RESULT=$(bria_call /v2/image/upscale/exact "https://example.com/img.jpg" '"model": "FIBO2", "upscale_factor": 4')
+
+# An exact size instead of a factor: output_width and output_height together, without upscale_factor, e.g. 6000x4000
+# from a 1248x832 photo. Use it when the user names a target size: a factor rounds each side (4.81 gives 6003x4002).
+RESULT=$(bria_call /v2/image/upscale/exact "https://example.com/img.jpg" '"model": "FIBO2", "output_width": 6000, "output_height": 4000')
 
 # Lifestyle shot
 RESULT=$(bria_call /v1/product/lifestyle_shot_by_text "/path/to/product.png" '"scene_description": "modern kitchen countertop"')
